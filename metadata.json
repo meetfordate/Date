@@ -1,5 +1,5 @@
 {
-  "name": "Milan Dating",
+  "name": "Chat For Date",
   "description": "Premium dating and local matches app with interactive PRD simulator & specs",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

@@ -197,7 +197,7 @@ object PrdData {
             )
         ),
         SubPlan(
-            name = "Milan VIP",
+            name = "Chat For Date VIP",
             priceUSA = "$29.99 / mo",
             priceEurope = "€27.00 / mo",
             priceAsia = "৳499 / mo",
@@ -280,7 +280,7 @@ object PrdData {
     )
 
     val safetyPolicySummary = """
-        Milan Dating is built on the pillars of respect, cultural sensitivity, and uncompromised safety.
+        Chat For Date is built on the pillars of respect, cultural sensitivity, and uncompromised safety.
         
         1. ANTI-HARASSMENT MANDATE
         Any user committing verbal abuse, unsolicited vulgarity, microaggressions, or persistent spam will be flagged.

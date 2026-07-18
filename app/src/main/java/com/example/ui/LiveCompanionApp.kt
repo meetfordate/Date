@@ -30,6 +30,7 @@ import com.example.data.UserEntity
 import com.example.data.MessageEntity
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.delay
 
 @OptIn(ExperimentalAnimationApi::class)
 @Composable
@@ -59,8 +60,8 @@ fun LiveCompanionApp(viewModel: AppViewModel) {
             
             // --- Professional Polish Top App Header ---
             if (activeScreen in listOf("BROWSE", "MATCHES", "PROFILE") && selectedMatchId == null) {
-                val appTitle = if (config.targetMarket == "Bangladesh") "Milan" else "HeartSync"
-                val initialLogo = if (config.targetMarket == "Bangladesh") "M" else "H"
+                val appTitle = "Chat For Date"
+                val initialLogo = "C"
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -172,6 +173,9 @@ fun LiveCompanionApp(viewModel: AppViewModel) {
                                     viewModel.blockActiveUser("reset_all")
                                     activeScreen = "WELCOME"
                                 }
+                            },
+                            onUpdateProfile = { age, gender, city, purpose ->
+                                viewModel.updateUserProfile(age, gender, city, purpose)
                             }
                         )
                     }
@@ -256,27 +260,45 @@ fun LandingWelcomeView(
             .background(
                 Brush.verticalGradient(
                     colors = listOf(
-                        Color(0xFF2C1930), 
-                        Color(0xFF120C1F)
+                        Color(0xFFFEF7FF),
+                        Color(0xFFE8DEF8)
                     )
                 )
             )
             .padding(24.dp)
     ) {
+        // Decorative background abstract dynamic circle 1
+        Box(
+            modifier = Modifier
+                .size(220.dp)
+                .offset(x = (-60).dp, y = (-40).dp)
+                .background(Color(0xFF6750A4).copy(alpha = 0.04f), CircleShape)
+        )
+
+        // Decorative background abstract dynamic circle 2
+        Box(
+            modifier = Modifier
+                .size(180.dp)
+                .align(Alignment.BottomEnd)
+                .offset(x = 50.dp, y = 50.dp)
+                .background(Color(0xFFB3261E).copy(alpha = 0.03f), CircleShape)
+        )
+
         Column(
             modifier = Modifier.fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // Heart Brand Logo Symbol
+            // Heart Brand Logo Symbol - Polished with double shadow and custom linear gradient
             Box(
                 modifier = Modifier
-                    .size(96.dp)
+                    .size(108.dp)
+                    .shadow(8.dp, CircleShape)
                     .background(
-                        Brush.radialGradient(
+                        Brush.linearGradient(
                             colors = listOf(
-                                Color(0xFFFF5252),
-                                Color(0xFFE040FB)
+                                Color(0xFF6750A4),
+                                Color(0xFFE91E63)
                             )
                         ),
                         CircleShape
@@ -287,18 +309,36 @@ fun LandingWelcomeView(
                     imageVector = Icons.Default.Favorite,
                     contentDescription = "Heart logo",
                     tint = Color.White,
-                    modifier = Modifier.size(56.dp)
+                    modifier = Modifier.size(52.dp)
                 )
             }
 
-            Spacer(modifier = Modifier.height(24.dp))
+            Spacer(modifier = Modifier.height(28.dp))
+
+            // Professional badge tag
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(Color(0xFF6750A4).copy(alpha = 0.12f))
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
+            ) {
+                Text(
+                    text = "DIVERSE & VERIFIED RELATIONSHIPS",
+                    color = Color(0xFF6750A4),
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.Bold,
+                    letterSpacing = 1.2.sp
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = if (config.targetMarket == "Bangladesh") "Milan" else "HeartSync",
-                fontSize = 42.sp,
-                color = Color.White,
+                text = "Chat For Date",
+                fontSize = 44.sp,
+                color = Color(0xFF1D1B20),
                 fontWeight = FontWeight.Black,
-                letterSpacing = 1.sp
+                letterSpacing = (-0.5).sp
             )
 
             Text(
@@ -307,58 +347,101 @@ fun LandingWelcomeView(
                 } else {
                     "Find genuine compatibility and real human matching."
                 },
-                color = Color.LightGray,
+                color = Color(0xFF49454F),
                 fontSize = 16.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp)
+                lineHeight = 22.sp,
+                modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp)
             )
 
-            Spacer(modifier = Modifier.height(48.dp))
+            Spacer(modifier = Modifier.height(44.dp))
 
-            // Action: Signup/Register
+            // Action: Signup/Register (Themed Primary Button)
             Button(
                 onClick = onStartAuth,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(52.dp)
+                    .shadow(4.dp, RoundedCornerShape(26.dp))
                     .testTag("start_registration_btn"),
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFF5252))
+                shape = RoundedCornerShape(26.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF6750A4))
             ) {
-                Text("Account Registration Signup", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.HowToReg,
+                        contentDescription = "Register Icon",
+                        tint = Color.White,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = "Account Registration Signup",
+                        color = Color.White,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(14.dp))
 
-            // Option: Skip / Run demo directly
+            // Option: Skip / Run demo directly (Dynamic Outlined Theme Button)
             OutlinedButton(
                 onClick = onDemoAccess,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(50.dp)
+                    .height(52.dp)
                     .testTag("skip_demo_btn"),
-                border = BorderStroke(1.dp, Color.White.copy(alpha = 0.5f)),
-                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
+                shape = RoundedCornerShape(26.dp),
+                border = BorderStroke(2.dp, Color(0xFF6750A4)),
+                colors = ButtonDefaults.outlinedButtonColors(contentColor = Color(0xFF6750A4))
             ) {
-                Text("Explore Seeding Simulated Profiles", fontWeight = FontWeight.SemiBold)
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Launch,
+                        contentDescription = "Explore Icon",
+                        tint = Color(0xFF6750A4),
+                        modifier = Modifier.size(18.dp)
+                    )
+                    Spacer(modifier = Modifier.width(10.dp))
+                    Text(
+                        text = "Explore Seeding Simulated Profiles",
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 15.sp,
+                        color = Color(0xFF6750A4)
+                    )
+                }
             }
 
-            Spacer(modifier = Modifier.height(30.dp))
+            Spacer(modifier = Modifier.height(36.dp))
 
-            // Trust badge info
+            // Trust badge info with security symbol
             Row(
-                verticalAlignment = Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(Color.White.copy(alpha = 0.5f))
+                    .padding(horizontal = 14.dp, vertical = 6.dp)
             ) {
                 Icon(
                     imageVector = Icons.Default.Security,
                     contentDescription = "Shield",
-                    tint = Color(0xFF4CAF50),
-                    modifier = Modifier.size(20.dp)
+                    tint = Color(0xFF388E3C),
+                    modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "100% Secure SSL & Verified Profiles",
-                    color = Color.Gray,
-                    fontSize = 12.sp
+                    color = Color(0xFF1D1B20).copy(alpha = 0.7f),
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }
@@ -1037,7 +1120,7 @@ fun MatchesAndChatView(
             ) {
                 Column {
                     Text(
-                        text = "Milan Chat Lounge",
+                        text = "Chat For Date Lounge",
                         style = MaterialTheme.typography.headlineSmall,
                         fontWeight = FontWeight.Bold
                     )
@@ -1332,9 +1415,18 @@ fun UserProfileAndPricingView(
     currentUser: UserEntity?,
     currentProfile: ProfileEntity?,
     onUpgrade: (String) -> Unit,
-    onLogOut: () -> Unit
+    onLogOut: () -> Unit,
+    onUpdateProfile: (age: Int, gender: String, city: String, purpose: String) -> Unit
 ) {
     val scrollState = rememberScrollState()
+
+    // Form inputs state synced with DB when DB changes
+    var isEditing by remember { mutableStateOf(false) }
+    var ageState by remember(currentUser) { mutableStateOf(currentUser?.age ?: 24) }
+    var genderState by remember(currentUser) { mutableStateOf(currentUser?.gender ?: "Male") }
+    var cityState by remember(currentUser) { mutableStateOf(currentUser?.city ?: "Dhaka") }
+    var purposeState by remember(currentProfile) { mutableStateOf(currentProfile?.relationshipGoal ?: "Mixed") }
+    var showSuccessBanner by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -1399,26 +1491,283 @@ fun UserProfileAndPricingView(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Profile Details
+        // Profile Details Section (Supports real-time inline editing)
         Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-            Text(
-                text = "My Profile Details",
-                fontWeight = FontWeight.Bold,
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = if (isEditing) "Edit My Profile Details" else "My Profile Details",
+                    fontWeight = FontWeight.Bold,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
+
+                if (!isEditing) {
+                    TextButton(
+                        onClick = { isEditing = true },
+                        modifier = Modifier.testTag("edit_profile_toggle_btn")
+                    ) {
+                        Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit Profile", modifier = Modifier.size(16.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text("Edit Profile", fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+
+            // Success Alert Banner
+            if (showSuccessBanner) {
+                Surface(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 8.dp),
+                    shape = RoundedCornerShape(8.dp),
+                    color = Color(0xFFE8F5E9)
+                ) {
+                    Row(
+                        modifier = Modifier.padding(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(imageVector = Icons.Default.CheckCircle, contentDescription = "Success", tint = Color(0xFF2E7D32))
+                        Spacer(modifier = Modifier.width(12.dp))
+                        Text(
+                            text = "Profile details updated successfully!",
+                            color = Color(0xFF2E7D32),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 13.sp
+                        )
+                    }
+                }
+                LaunchedEffect(Unit) {
+                    delay(3000)
+                    showSuccessBanner = false
+                }
+            }
+
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 6.dp),
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
             ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(text = "Biography: " + (currentUser?.bio ?: "N/A"), fontSize = 13.sp)
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(text = "Dating Interests: " + (currentProfile?.interestsCsv ?: "N/A"), fontSize = 13.sp)
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(text = "Relationship Focus: " + (currentProfile?.relationshipGoal ?: "N/A"), fontSize = 13.sp)
+                if (isEditing) {
+                    Column(
+                        modifier = Modifier
+                            .padding(16.dp)
+                            .fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
+                    ) {
+                        // 1. AGE INPUT (with dynamic Slider pairing)
+                        Column {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "Select Age",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Text(
+                                    text = "$ageState Years Old",
+                                    style = MaterialTheme.typography.bodyMedium,
+                                    fontWeight = FontWeight.Black,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                            }
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Slider(
+                                value = ageState.toFloat(),
+                                onValueChange = { ageState = it.toInt() },
+                                valueRange = 18f..80f,
+                                modifier = Modifier.testTag("profile_age_slider")
+                            )
+                        }
+
+                        // 2. GENDER SELECTION (Dynamic chips row)
+                        Column {
+                            Text(
+                                text = "Gender",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(bottom = 6.dp)
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                listOf("Male", "Female", "Non-binary").forEach { g ->
+                                    val isSelected = genderState.equals(g, ignoreCase = true)
+                                    val chipColor = if (isSelected) {
+                                        FilterChipDefaults.filterChipColors(
+                                            containerColor = MaterialTheme.colorScheme.primary,
+                                            labelColor = MaterialTheme.colorScheme.onPrimary
+                                        )
+                                    } else {
+                                        FilterChipDefaults.filterChipColors()
+                                    }
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { genderState = g },
+                                        label = { Text(g, fontWeight = FontWeight.SemiBold) },
+                                        colors = chipColor,
+                                        leadingIcon = if (isSelected) {
+                                            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                        } else null,
+                                        modifier = Modifier.testTag("gender_chip_$g")
+                                    )
+                                }
+                            }
+                        }
+
+                        // 3. LOCATION / CITY INPUT
+                        Column {
+                            Text(
+                                text = "Current Location (City)",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(bottom = 6.dp)
+                            )
+                            OutlinedTextField(
+                                value = cityState,
+                                onValueChange = { cityState = it },
+                                placeholder = { Text("Enter city name (e.g. Dhaka, Banani)") },
+                                leadingIcon = {
+                                    Icon(imageVector = Icons.Default.LocationOn, contentDescription = "Location Pin", tint = MaterialTheme.colorScheme.primary)
+                                },
+                                singleLine = true,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .testTag("profile_location_input"),
+                                colors = TextFieldDefaults.colors(
+                                    focusedContainerColor = Color.Transparent,
+                                    unfocusedContainerColor = Color.Transparent
+                                )
+                            )
+                        }
+
+                        // 4. PURPOSE TO JOIN THE COMMUNITY (Dating / Relationship Goals Selection)
+                        Column {
+                            Text(
+                                text = "Community Join Purpose",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(bottom = 6.dp)
+                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                            ) {
+                                listOf("Marriage", "Long-term", "Casual", "Friendship", "Mixed").forEach { purpose ->
+                                    val isSelected = purposeState.equals(purpose, ignoreCase = true)
+                                    val chipColor = if (isSelected) {
+                                        FilterChipDefaults.filterChipColors(
+                                            containerColor = MaterialTheme.colorScheme.secondary,
+                                            labelColor = MaterialTheme.colorScheme.onSecondary
+                                        )
+                                    } else {
+                                        FilterChipDefaults.filterChipColors()
+                                    }
+                                    FilterChip(
+                                        selected = isSelected,
+                                        onClick = { purposeState = purpose },
+                                        label = { Text(purpose, fontWeight = FontWeight.SemiBold) },
+                                        colors = chipColor,
+                                        leadingIcon = if (isSelected) {
+                                            { Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp)) }
+                                        } else null,
+                                        modifier = Modifier.testTag("purpose_chip_$purpose")
+                                    )
+                                }
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        // Actions Panel (Save / Cancel)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            OutlinedButton(
+                                onClick = {
+                                    // Reset fields to current and dismiss
+                                    ageState = currentUser?.age ?: 24
+                                    genderState = currentUser?.gender ?: "Male"
+                                    cityState = currentUser?.city ?: "Dhaka"
+                                    purposeState = currentProfile?.relationshipGoal ?: "Mixed"
+                                    isEditing = false
+                                },
+                                modifier = Modifier.weight(1f).height(46.dp)
+                            ) {
+                                Text("Cancel", fontWeight = FontWeight.Bold)
+                            }
+
+                            Button(
+                                onClick = {
+                                    onUpdateProfile(ageState, genderState, cityState, purposeState)
+                                    isEditing = false
+                                    showSuccessBanner = true
+                                },
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                                modifier = Modifier.weight(1f).height(46.dp).testTag("save_profile_details_btn")
+                            ) {
+                                Icon(imageVector = Icons.Default.Save, contentDescription = "Save Icon", modifier = Modifier.size(18.dp))
+                                Spacer(modifier = Modifier.width(6.dp))
+                                Text("Save Info", fontWeight = FontWeight.Bold)
+                            }
+                        }
+                    }
+                } else {
+                    // Read only display mode
+                    Column(modifier = Modifier.padding(16.dp)) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text(text = "Age", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = "${currentUser?.age ?: "N/A"} years old", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(text = "Gender", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = currentUser?.gender ?: "N/A", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            }
+                        }
+
+                        Spacer(modifier = Modifier.height(4.dp))
+
+                        Row(
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Column {
+                                Text(text = "Location", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = (currentUser?.city ?: "N/A") + ", " + (currentUser?.country ?: "N/A"), fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                            }
+                            Column(horizontalAlignment = Alignment.End) {
+                                Text(text = "Purpose of Joining", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Text(text = currentProfile?.relationshipGoal ?: "N/A", fontSize = 14.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
+                            }
+                        }
+
+                        HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+                        Text(text = "Biography", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = currentUser?.bio ?: "N/A", fontSize = 13.sp)
+
+                        Spacer(modifier = Modifier.height(8.dp))
+
+                        Text(text = "Dating Interests", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(text = currentProfile?.interestsCsv ?: "N/A", fontSize = 13.sp)
+                    }
                 }
             }
 

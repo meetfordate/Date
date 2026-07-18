@@ -69,7 +69,7 @@ fun PrdAndSandboxScreen(viewModel: AppViewModel) {
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
-                        text = if (config.targetMarket == "Bangladesh") "Milan • Product Studio & MVP" else "HeartSync • Product Studio & MVP",
+                        text = "Chat For Date • Product Studio & MVP",
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onBackground

@@ -15,6 +15,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.graphics.Color
 import com.example.data.AppDatabase
 import com.example.data.AppRepository
 import com.example.ui.AppViewModel
@@ -42,11 +43,20 @@ class MainActivity : ComponentActivity() {
             MyApplicationTheme {
                 var currentTab by remember { mutableStateOf("STUDIO") } // "STUDIO" | "APP"
 
+                val navBarItemColors = NavigationBarItemDefaults.colors(
+                    selectedIconColor = Color(0xFF1D192B),
+                    selectedTextColor = Color(0xFF1D192B),
+                    indicatorColor = Color(0xFFE8DEF8),
+                    unselectedIconColor = Color(0xFF1D192B).copy(alpha = 0.6f),
+                    unselectedTextColor = Color(0xFF1D192B).copy(alpha = 0.6f)
+                )
+
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
                     bottomBar = {
                         NavigationBar(
-                            modifier = Modifier.testTag("main_tab_navigation")
+                            modifier = Modifier.testTag("main_tab_navigation"),
+                            containerColor = Color(0xFFF3EDF7)
                         ) {
                             NavigationBarItem(
                                 selected = currentTab == "STUDIO",
@@ -58,6 +68,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                 },
                                 label = { Text("Studio & PRD") },
+                                colors = navBarItemColors,
                                 modifier = Modifier.testTag("menu_tab_studio")
                             )
 
@@ -70,7 +81,8 @@ class MainActivity : ComponentActivity() {
                                         contentDescription = "Companion App"
                                     )
                                 },
-                                label = { Text("Milan App") },
+                                label = { Text("Chat For Date") },
+                                colors = navBarItemColors,
                                 modifier = Modifier.testTag("menu_tab_app")
                             )
                         }

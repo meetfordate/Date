@@ -287,6 +287,24 @@ class AppViewModel(application: Application, private val repository: AppReposito
         }
     }
 
+    fun updateUserProfile(age: Int, gender: String, city: String, relationshipGoal: String) {
+        viewModelScope.launch {
+            val user = repository.getUserById(currentUserId)
+            val profile = repository.getProfileByUserId(currentUserId)
+            if (user != null && profile != null) {
+                val updatedUser = user.copy(
+                    age = age,
+                    gender = gender,
+                    city = city
+                )
+                val updatedProfile = profile.copy(
+                    relationshipGoal = relationshipGoal
+                )
+                repository.insertUserAndProfile(updatedUser, updatedProfile)
+            }
+        }
+    }
+
     // --- Interactive PRD Test Suite Programmatic Execution (Fulfills Requirements 9) ---
     fun runInteractiveTestCases() {
         viewModelScope.launch {
